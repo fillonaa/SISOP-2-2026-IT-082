@@ -124,7 +124,7 @@ fork() → child: exec() → parent: waitpid() → check_status()
 3. **`waitpid(pid, &status, 0)`** — parent menunggu child dengan PID tertentu selesai sebelum melanjutkan ke proses berikutnya. Ini yang membuat alurnya **sequential**.
 4. **`check_status(status)`** — validasi hasil setelah child selesai.
 
-#### Kenapa `bash -c` untuk grep?
+#### `bash -c` untuk grep
 
 Perintah `grep "Belum Lunas" file > output.txt` mengandung **pipe/redirection** (`>`), yang merupakan fitur shell. `execlp` tidak mengerti sintaks shell secara langsung, sehingga kita memanggil `bash -c "..."` agar shell yang menginterpretasikan redirection tersebut.
 
