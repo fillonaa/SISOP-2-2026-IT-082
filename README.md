@@ -712,12 +712,14 @@ gcc -o kasir_muthu kasir_muthu.c
 
 ```bash
 gcc -o contract_daemon contract_daemon.c
-./contract_daemon
+./contract_daemon & (
 # Di terminal lain, coba hapus atau ubah contract.txt
 # Ctrl+C atau kill untuk menghentikan
 ```
 
 ### Output
+
+<img width="902" height="624" alt="Cuplikan layar 2026-04-12 191202" src="https://github.com/user-attachments/assets/ea4c99f8-ca63-4e56-b413-ffb596fa6e1e" />
 
 
 ### Soal 3
@@ -730,3 +732,5 @@ gcc -o angel angel.c
 ```
 
 ### Output
+
+<img width="798" height="458" alt="Cuplikan layar 2026-04-12 192419" src="https://github.com/user-attachments/assets/ab5bc3f0-083b-42de-82d4-a590db573cde" />
