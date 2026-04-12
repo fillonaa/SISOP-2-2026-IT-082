@@ -706,20 +706,39 @@ gcc -o kasir_muthu kasir_muthu.c
 
 ### Output
 
+<img width="885" height="606" alt="Cuplikan layar 2026-04-12 190903" src="https://github.com/user-attachments/assets/fc12ec83-a685-426d-8f14-283362e1ab8b" />
 
 
 ### Soal 2
 
+### Revisi
+karena ./contract_daemon tidak berjalan di latar belakang maka:
+
+### Sebelum Revisi
+- Tidak ada proses daemonisasi, harus dijalankan dengan `./contract_daemon &`
+- Path file menggunakan nama langsung seperti `"contract.txt"`
+- inotify watch menggunakan `"."`
+
+### Sesudah Revisi
+- Ditambahkan `base_dir` untuk menyimpan direktori kerja via `getcwd()`
+- Ditambahkan fungsi `daemonize()` dengan double fork + setsid + redirect ke `/dev/null`
+- Semua path file dan inotify watch menggunakan `base_dir`
+- Cukup dijalankan dengan `./contract_daemon` tanpa `&`
+
 ```bash
 gcc -o contract_daemon contract_daemon.c
-./contract_daemon & (
+./contract_daemon
 # Di terminal lain, coba hapus atau ubah contract.txt
 # Ctrl+C atau kill untuk menghentikan
 ```
 
 ### Output
 
-<img width="902" height="624" alt="Cuplikan layar 2026-04-12 191202" src="https://github.com/user-attachments/assets/ea4c99f8-ca63-4e56-b413-ffb596fa6e1e" />
+<img width="794" height="329" alt="Cuplikan layar 2026-04-12 193718" src="https://github.com/user-attachments/assets/74da5cf8-dd4b-4811-935e-340e2a2615af" />
+
+<img width="820" height="569" alt="Cuplikan layar 2026-04-12 193901" src="https://github.com/user-attachments/assets/ecde8630-2e30-4eab-81f9-3e7aea0f5131" />
+
+<img width="794" height="401" alt="Cuplikan layar 2026-04-12 193818" src="https://github.com/user-attachments/assets/9085c1f9-01c3-4198-8e1d-cf105a17eed1" />
 
 
 ### Soal 3
