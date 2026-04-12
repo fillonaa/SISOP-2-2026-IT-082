@@ -753,3 +753,16 @@ gcc -o angel angel.c
 ### Output
 
 <img width="798" height="458" alt="Cuplikan layar 2026-04-12 192419" src="https://github.com/user-attachments/assets/ab5bc3f0-083b-42de-82d4-a590db573cde" />
+
+## Kendala dan Solusi
+
+### Kendala 1 - Daemonisasi `contract_daemon.c`
+- Program awalnya tidak memiliki proses daemonisasi sehingga harus dijalankan dengan `./contract_daemon &`
+- Solusinya Ditambahkan fungsi `daemonize()` dengan double fork + setsid + redirect ke `/dev/null` serta `base_dir` untuk menyimpan direktori kerja via `getcwd()` agar inotify watch tetap benar setelah daemon berjalan
+- Hasilnya program cukup dijalankan dengan `./contract_daemon` tanpa `&`
+
+### Kendala 2 - `LoveLetter.txt` Gagal Didekripsi
+- Saat demo soal_3, `LoveLetter.txt` tidak bisa didekripsi dengan `./angel -decrypt`
+- Diduga karena daemon masih berjalan sehingga file langsung di-encode kembali setelah didekripsi
+- Akhirnya menjalankan `./angel -kill` terlebih dahulu sebelum `./angel -decrypt` agar daemon berhenti dan file tidak di-encode ulang
+- Setelah dicoba kembali tanpa mengubah apapun, dekripsi berhasil dan output sesuai yang diharapkan
